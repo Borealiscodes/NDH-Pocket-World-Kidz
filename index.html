@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDH-Pocket-World-Kidz — Soft Calculus Lantern Sandbox (A0–A1)</title>
+  <style>
+    :root {
+      --bg: #0c121e;
+      --panel: #131c2e;
+      --border: #263654;
+      --text: #e6ecf5;
+      --muted: #9eb0cc;
+      --amber: #f4a942;
+      --teal: #5ec2b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--teal);
+    }
+    .pip-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .pip-orb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+      animation: breathe 5s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .viewport-wrap {
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      aspect-ratio: 480 / 272;
+      image-rendering: pixelated;
+      border-radius: 6px;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active { cursor: grabbing; }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    label {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    input[type="range"] {
+      accent-color: var(--amber);
+      width: 200px;
+    }
+    button {
+      background: #1b2840;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--amber); }
+    button[aria-pressed="true"] {
+      background: #283856;
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .parallel-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+    .parallel-box[hidden] { display: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--amber);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>🏮 NDH-Pocket-World-Kidz — Lantern Slope Sandbox</h1>
+      <span class="badge">Altitude A0–A1 • NDH-External • 480×272 CLUT8</span>
+    </header>
+
+    <!-- Pip Comfort Anchor (must precede math exploration per CHARTER_v1_0.md) -->
+    <section class="pip-bar" aria-live="polite">
+      <div class="pip-orb" aria-hidden="true"></div>
+      <div id="pip-caption">
+        <strong>Pip is here:</strong> No timers, no scores, no rush. Move the warm lantern across the bricks and hill to feel how steepness glows and hums.
+      </div>
+    </section>
+
+    <div class="viewport-wrap">
+      <canvas id="screen" width="480" height="272" aria-label="480 by 272 interactive lantern relief diorama"></canvas>
+    </div>
+
+    <section class="controls">
+      <div class="control-row">
+        <label for="grain-slider">
+          <strong>Grain Zoom Slider (Step Width <code>h</code>):</strong> <span id="grain-label">1 px (Fine)</span>
+        </label>
+        <input id="grain-slider" type="range" min="0" max="4" step="1" value="0" />
+      </div>
+
+      <div class="control-row">
+        <button id="audio-btn" type="button" aria-pressed="false">🔇 Comfort Soundscape: OFF (≤ 780 Hz)</button>
+        <button id="altitude-btn" type="button" aria-pressed="false">🔭 Peek Under the Hood (A0 ↔ A7)</button>
+      </div>
+    </section>
+
+    <!-- Opt-in Experience Parallel Inspector (Appendix B Crosswalk) -->
+    <section id="parallel-panel" class="parallel-box" hidden>
+      <div><strong>Altitude A0 (Embodied Play):</strong> <span id="a0-text">Flat ground — the lantern rests in a calm blue-amber pool.</span></div>
+      <div style="margin-top: 0.45rem;"><strong>Altitude A7 (Deterministic Q16.16 Engine):</strong> <code id="a7-text">h = 1 px | gradX = 0 | gradY = 0 | trunc_err = O(h²)</code></div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/clut8-lantern.js"></script>
+</body>
+</html>
