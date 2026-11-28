@@ -6,6 +6,14 @@ An open, offline-first, full-screen interactive sanctuary where children, blind/
 
 ---
 
+## ⚠️ Author Context & Epistemic Prototype Disclaimer
+
+* **Human Context & Constrained Creation Posture:** Built by a neurodivergent human rights defender working on constrained mobile hardware while navigating institutional duress, transnational repression, denial of grants, and academic exclusion. This work is a wholly honest attempt to build quiet, accessible sensory sanctuaries on self-paced terms—and because of those material conditions, **it remains a constrained research prototype rather than a finished, production-quality experience.**
+* **Rapid AI-Assisted Synthesis & Approximated Failure Modes:** Portions of the accompanying architectural preprints, LaTeX appendices (`AppendixA.tex` – `AppendixE.tex`), and `v1.0` → `v2.0` refactor analyses were synthesized rapidly with large language models (such as Google's Gemini) as exploratory scaffolding. Several identified accessibility and technical failure modes reflect structural code audits and design approximations rather than issues verified exclusively through live playtesting with blind, low-vision, or neurodivergent learners.
+* **LLM Structural Limits (Softmax Simplex Collapse):** Even under strict geometric framing, autoregressive language models remain prone to probabilistic token sampling, softmax simplex collapse, and smooth gap interpolation. All code, mathematical claims, and sensory mappings in this repository should be treated as **open research scaffolding** subject to ongoing human review and live community testing—never as a definitive source of truth.
+
+---
+
 ## 🕯 Perceptual-Cognitive Unity (*Rasa-Darśan*) & Full-Screen Accessibility
 
 Drawing directly from the **RNIB / Roundhouse sensory-darkness** lineage, *Triangle-Mutiny* (`Admiral-Yi-Sunsin-Brush-And-Tide-Q16`), and *Cosmic Ballet Traversal*, accessibility in `NDH-Pocket-World-Kidz` is **not** a bolted-on menu—it is the primary simulation architecture:
@@ -23,17 +31,17 @@ Drawing directly from the **RNIB / Roundhouse sensory-darkness** lineage, *Trian
 | Soft Calculus Primitive | Multi-Modal Tactile Gesture (Touch / Brush / Keyboard) | Procedural WebAudio Telemetry (Ledger 2, `<= 780 Hz`) | Underlying `Q16.16` Engine Primitive (Ledger 1) |
 | :--- | :--- | :--- | :--- |
 | **Comfort Anchor** *(Pre-Mathematical Regulation)* | **Pip Presence & Stillness (`Śānta`):** Zero timers, zero "game over" states, and generous `48px+` touch/keyboard targets. | Warm low-pass filtered wind pad + *Shakuhachi* breath drone (`<= 780 Hz` cutoff), mute-by-default. | Bounded attractor state (`Delta Altitude = 0`) governed by `CHARTER_v1_0.md`. |
-| **Soft Derivative** *(``How does this slope feel right here?'')* | **Lantern Relief & Brush-Stroke Slope:** Drag pointer, draw a stylus arc, or steer with `WASD` / `Arrow Keys` (`Shift` for `1px` fine steps). | Plucked *Gayageum* / C-major pentatonic harmonic intervals (`261.63 Hz – 783.99 Hz`) ascending with slope steepness. | Central finite-difference gradient \(\nabla_h H\) in `Q16.16` integer dot products (`CLUT8` Bank 1 Amber). |
+| **Soft Derivative** *("How does this slope feel right here?")* | **Lantern Relief & Brush-Stroke Slope:** Drag pointer, draw a stylus arc, or steer with `WASD` / `Arrow Keys` (`Shift` for `1px` fine steps). | Plucked *Gayageum* / C-major pentatonic harmonic intervals (`261.63 Hz – 783.99 Hz`) ascending with slope steepness. | Central finite-difference gradient \(\nabla_h H\) in `Q16.16` integer dot products (`CLUT8` Bank 1 Amber). |
 | **Step-Size Honesty** *(Epistemic Transparency)* | **Grain Zoom Slider (`1`–`5` Keys):** Widen or narrow discrete terrain steps (\(h \in \{1, 2, 4, 8, 16\}\text{ px}\)) to inspect how blocky steps approximate curves. | Soft *Taiko* / *Buk* integer membrane pulse marking each discrete step boundary crossed. | Interactive stride parameter h exposing O(h²) truncation bounds without hidden float interpolation. |
-| **Soft Integral** *(``Gathering everything gently'')* | **Tidal Bezier Current & Basin Gauge:** Draw a continuous ink-brush curve across the tide to gather current vectors into the harbor basin. | Additive 4-layer *Yo*-scale stems (*Shakuhachi* → *Koto* → *Taiko* → *Bonshō*) swelling as the basin fills. | Symplectic tick summation $\sum v_n \otimes_{16} \Delta t_{Q16}$ & bicubic Bezier gradient drift $\nabla S_{Q16}$. |
-| **Soft Limit** *(``What happens as we get closer?'')* | **Wind-Settling Ribbon Scarf (`Space`):** Tug Evelyn's 14-segment ribbon scarf and feel damping bring it gently to rest without snapping. | Descending pentatonic chime cascade settling into a steady *Śānta* fifth as kinetic energy approaches zero. | Damped fixed-point Verlet relaxation (\(\gamma_{Q16} = 60293/65536\)) converging to catenary equilibrium \(p^*\). |
+| **Soft Integral** *("Gathering everything gently")* | **Tidal Bezier Current & Basin Gauge:** Draw a continuous ink-brush curve across the tide to gather current vectors into the harbor basin. | Additive 4-layer *Yo*-scale stems (*Shakuhachi* → *Koto* → *Taiko* → *Bonshō*) swelling as the basin fills. | Symplectic tick summation \(\sum v_n \otimes_{16} \Delta t_{Q16}\) & bicubic Bezier gradient drift \(\nabla S_{Q16}\). |
+| **Soft Limit** *("What happens as we get closer?")* | **Wind-Settling Ribbon Scarf (`Space`):** Tug Evelyn's 14-segment ribbon scarf and feel damping bring it gently to rest without snapping. | Descending pentatonic chime cascade settling into a steady *Śānta* fifth as kinetic energy approaches zero. | Damped fixed-point Verlet relaxation (\(\gamma_{Q16} = 60293/65536\)) converging to catenary equilibrium \(p^*\). |
 
 ---
 
 ## 🧭 Ecosystem Crosswalk & Provenance
 
 * **Pedagogical Governance & Trauma-Informed Safety:** [`serenity-spectral-playground/CHARTER_v1_0.md`](https://github.com) & [`Europa-Accessibility-Manifold-RawData.md`](https://github.com)
-* **Backend Safety Architecture & Compiled LaTeX Proofs (Appendices A–D):** [`Borealiscodes/omnispherepop/Tinkering`](https://github.com)
+* **Backend Safety Architecture & Compiled LaTeX Proofs (Appendices A–E):** [`Borealiscodes/omnispherepop/Tinkering`](https://github.com)
 * **Tactile & Acoustic Lineage:**
   * [`Zen-Parable-Embodied-Voice-Edition`](https://github.com) (RNIB/Roundhouse darkness-first parity & `<= 780 Hz` soundscape)
   * [`Cosmic-Ballet-Traversal`](https://github.com/Borealiscodes/Cosmic-Ballet-Traversal) (14-segment `Q16.16` Verlet ribbon scarf, *Navarasa* alignment & pentatonic chimes)
